@@ -6,6 +6,43 @@
       "protocol": "M>=3.0 30d-windows 0.2deg-cells lon[-125.0,-113.0] lat[31.0,43.0]",
       "entries": [
         {
+          "model": "rolling-etas",
+          "total_log_likelihood": -12253.9706,
+          "mean_log_likelihood": -340.388072,
+          "mean_brier": 0.0047345231,
+          "n_test_pass_rate": 0.611111111,
+          "s_test_pass_rate": 0.833333333,
+          "n_windows": 36,
+          "total_forecast": 1164.19656,
+          "total_observed": 1902,
+          "parameters_fit": true,
+          "time_dependent": true,
+          "description": {
+            "model": "RollingETAS",
+            "author": "Yihao WANG",
+            "parameters_fit": true,
+            "fit": "Poisson amplitudes on completed inner forecast windows",
+            "time_dependent": true,
+            "min_magnitude": 3.0,
+            "background_km": [
+              4.0,
+              25.0,
+              100.0
+            ],
+            "burst_days": 7.0,
+            "trigger_km": 5.0,
+            "rupture_exponent": 0.2,
+            "alpha": [
+              0.0,
+              0.8
+            ],
+            "c_days": 0.02,
+            "p": 1.1,
+            "diffuse": 0.01
+          },
+          "rank": 1
+        },
+        {
           "model": "poisson",
           "total_log_likelihood": -13256.5569,
           "mean_log_likelihood": -368.237693,
@@ -24,7 +61,7 @@
             "background_fraction": 0.01,
             "time_dependent": false
           },
-          "rank": 1
+          "rank": 2
         },
         {
           "model": "etas",
@@ -54,7 +91,7 @@
             "parameter_source": "fixed literature values, Southern California; not fit to this catalog",
             "time_dependent": true
           },
-          "rank": 2
+          "rank": 3
         }
       ]
     }

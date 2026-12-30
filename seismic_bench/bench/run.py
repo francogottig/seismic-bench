@@ -31,6 +31,7 @@ REGISTRY: dict[str, str] = {
     "poisson": "seismic_bench.baselines.poisson:PoissonBaseline",
     "poisson-adaptive": "seismic_bench.baselines.adaptive:AdaptivePoissonBaseline",
     "etas": "seismic_bench.baselines.etas:ETASBaseline",
+    "rolling-etas": "seismic_bench.baselines.rolling_etas:RollingETAS",
 }
 
 

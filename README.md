@@ -164,41 +164,46 @@ small enough for git so that tests and CI run offline.
 
 ## Leaderboard
 
-Current standings on the committed sample — California, M ≥ 3.0, 36 consecutive
-30-day windows from June 2017 to December 2019. Reproduce with `pytest &&
-python -m seismic_bench.bench.run --model poisson --model etas`.
+Current standings on the committed California sample at M ≥ 3.0. The 36
+consecutive 30-day windows start at 2016-12-31 15:47:16.460 UTC and end at
+2019-12-16 15:47:16.460 UTC, exclusive. To reproduce from a fresh checkout:
+
+```bash
+pytest
+python -m seismic_bench.bench.run --model poisson
+python -m seismic_bench.bench.run --model etas
+python -m seismic_bench.bench.run --model rolling-etas
+python -m seismic_bench.leaderboard
+```
 
 | Rank | Model | Total log-likelihood | N-test pass | S-test pass |
 |---|---|---:|---:|---:|
-| 1 | `poisson` | −13,256.56 | 69% | 83% |
-| 2 | `etas` | −14,247.98 | 39% | 61% |
+| 1 | `rolling-etas` | −12,253.97 | 61% | 83% |
+| 2 | `poisson` | −13,256.56 | 69% | 83% |
+| 3 | `etas` | −14,247.98 | 39% | 61% |
 
-**The time-dependent model loses to the time-independent one, and that is the
-most useful thing on this page.** It is what the unfit-parameters warning above
-predicts, and it is a concrete, well-specified problem for somebody to fix.
+[`rolling-etas`](seismic_bench/baselines/rolling_etas.py), contributed by
+Yihao WANG, recalibrates five component weights at every forecast origin.
+It scores past windows contained in the available history using predictions
+made from their own earlier prefixes. The spatial and temporal kernel shapes
+stay fixed. Full continuous-time ETAS parameter estimation remains open.
 
-The aggregate hides something important, though. In the window immediately after
-the July 2019 Ridgecrest M7.1, the ranking inverts hard:
+The higher overall likelihood comes with a lower count-consistency pass rate
+than the Poisson baseline. For example, the window opening on 2019-06-19 had
+1,039 events. The rolling model expected just 27.4. In the next window, which
+starts after the Ridgecrest sequence began, it overshot the observed count.
 
 | Window opening 2019-07-19 | Forecast events | Observed | Log-likelihood |
 |---|---:|---:|---:|
+| `rolling-etas` | 122.5 | 73 | −123.74 |
 | `poisson` | 41.7 | 73 | −266.26 |
-| `etas` | 105.8 | 73 | **−127.20** |
+| `etas` | 105.8 | 73 | −127.20 |
 
-ETAS is doing exactly what a triggering model should — it saw the mainshock and
-raised its forecast an order of magnitude while smoothed seismicity carried on
-predicting the long-run average. It then loses that advantage back over quiet
-months by decaying too fast, ending up worse overall.
-
-So the honest summary is: **ETAS is better when it matters and worse on average,
-and fixing that is a parameter-estimation problem, not a modelling one.** If you
-know how to fit ETAS properly per window, you would be fixing the most valuable
-open problem in this repository, and you do not have to write the code yourself.
-
-Full records — every window, every model's parameters, the environment — are in
-[`leaderboard/results.json`](leaderboard/results.json), rebuilt by CI on every
-merge to `main`. CI fails if the committed results drift from what the code
-produces, so a number nobody can reproduce cannot appear here.
+The [leaderboard JSON](leaderboard/results.json) stores aggregate results
+and model descriptions. The commands above also generate local run records
+under `leaderboard/runs/` with individual windows and environment details.
+CI checks that rebuilding the leaderboard from the sample gives the committed
+results.
 
 ## License
 

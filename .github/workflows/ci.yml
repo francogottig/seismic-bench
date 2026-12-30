@@ -49,6 +49,7 @@ jobs:
         run: |
           .venv/bin/python -m seismic_bench.bench.run --model poisson
           .venv/bin/python -m seismic_bench.bench.run --model etas
+          .venv/bin/python -m seismic_bench.bench.run --model rolling-etas
 
       - name: Rebuild leaderboard
         run: .venv/bin/python -m seismic_bench.leaderboard
